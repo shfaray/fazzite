@@ -21,6 +21,11 @@ dnf5 install -y https://github.com/clash-verge-rev/clash-verge-rev/releases/down
 # Voxtype
 dnf5 install -y https://github.com/peteonrails/voxtype/releases/download/v1.3.1/voxtype-1.3.1-1.x86_64.rpm
 
+# Zerotier
+curl -s 'https://raw.githubusercontent.com/zerotier/ZeroTierOne/main/doc/contact%40zerotier.com.gpg' | gpg --import && \
+if z=$(curl -s 'https://install.zerotier.com/' | gpg); then echo "$z" | sudo bash; fi
+systemctl enable zerotier-one
+
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
