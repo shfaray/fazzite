@@ -21,8 +21,16 @@ dnf5 install -y https://github.com/clash-verge-rev/clash-verge-rev/releases/down
 # Voxtype
 dnf5 install -y https://github.com/peteonrails/voxtype/releases/download/v1.3.1/voxtype-1.3.1-1.x86_64.rpm
 
-# Zerotier
-curl -s https://install.zerotier.com | sudo bash
+# Zerotier (official ZeroTier repository)
+cat > /etc/yum.repos.d/zerotier.repo <<'EOF'
+[zerotier]
+name=ZeroTier, Inc. RPM Release Repository
+baseurl=http://download.zerotier.com/redhat/fc/$releasever
+enabled=1
+gpgcheck=1
+gpgkey=https://download.zerotier.com/contact%40zerotier.com.gpg
+EOF
+dnf5 install -y zerotier-one
 systemctl enable zerotier-one
 
 # Use a COPR Example:
