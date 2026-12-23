@@ -18,6 +18,9 @@ dnf5 install -y tmux
 # Clash Verge Rev (installed straight from the upstream release asset)
 dnf5 install -y https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge-2.6.0-1.x86_64.rpm
 
+# Voxtype
+dnf5 install -y https://github.com/peteonrails/voxtype/releases/download/v1.3.1/voxtype-1.3.1-1.x86_64.rpm
+
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
