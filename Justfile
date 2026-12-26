@@ -1,10 +1,7 @@
-set dotenv-filename := "fazzite.env"
-set dotenv-load
-
-export image_name := env_var("IMAGE_NAME")
-export repo_organization := env_var("REPO_ORGANIZATION")
-export image_desc := env_var("IMAGE_DESC")
-export default_tag := env_var("DEFAULT_TAG")
+export image_name := "fazzite"
+export repo_organization := "shfaray"
+export image_desc := "Custom Bazzite (NVIDIA) bootc image"
+export default_tag := "latest"
 
 [private]
 default:

@@ -45,7 +45,7 @@ Other helper recipes:
 - `just format` — run shfmt on all shell scripts
 - `just clean` — remove build artifacts
 
-Environment values live in `fazzite.env`.
+Image settings (name, organization, description, tag) are defined at the top of the `Justfile`.
 
 ## Repository layout
 
@@ -54,8 +54,7 @@ Environment values live in `fazzite.env`.
 | `Containerfile` | Image definition and build entrypoint |
 | `build_files/build.sh` | Package installs and customizations |
 | `system_files/` | Files copied verbatim into `/` |
-| `fazzite.env` | Image name, description, tag |
-| `Justfile` | Build/rechunk/tag helpers used by CI |
+| `Justfile` | Image settings and build/rechunk/tag helpers used by CI |
 | `.github/workflows/build.yml` | Builds, pushes and signs the image |
 
 ## License
