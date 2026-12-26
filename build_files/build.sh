@@ -27,3 +27,6 @@ flatpak remote-add --if-not-exists hibiki \
     https://shfaray.github.io/hibiki-flatpak/hibiki.flatpakrepo
 
 flatpak install -y --noninteractive hibiki io.github.akkirrai1337.Hibiki
+
+# Equibop (installed straight from the upstream release asset)
+dnf5 install -y https://github.com/Equicord/Equibop/releases/download/v3.3.8/equibop-3.3.8.x86_64.rpm
