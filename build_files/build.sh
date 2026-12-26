@@ -12,9 +12,6 @@ cp -avf "/ctx/system_files"/. /
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
-# this installs a package from fedora repos
-dnf5 install -y tmux
-
 # Clash Verge Rev (installed straight from the upstream release asset)
 dnf5 install -y https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge-2.6.0-1.x86_64.rpm
 
@@ -30,6 +27,12 @@ EOF
 dnf5 install -y zerotier-one
 systemctl enable zerotier-one
 
+# Hibiki (Flatpak from custom remote)
+flatpak remote-add --if-not-exists hibiki \
+    https://shfaray.github.io/hibiki-flatpak/hibiki.flatpakrepo
+
+flatpak install -y --noninteractive hibiki io.github.akkirrai1337.Hibiki
+
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
@@ -38,5 +41,3 @@ systemctl enable zerotier-one
 # dnf5 -y copr disable ublue-os/staging
 
 #### Example for enabling a System Unit File
-
-systemctl enable podman.socket
